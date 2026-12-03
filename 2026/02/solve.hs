@@ -1,4 +1,5 @@
-module Solve where
+module Main where
+import Control.Exception (assert)
 
 waypointsInitial = cycle "roygbv"
 
@@ -16,6 +17,9 @@ solve2 = solveAcc 0 waypointsInitial . transformProgram
 nextBestWaypoint = "rvbgyo"
 
 transformProgram :: String -> String
-transformProgram program = concat $ zipWith replicate count nextBestWaypoint
-  where
-    count = map (\color -> length $ filter (== color) program) nextBestWaypoint
+transformProgram program = concatMap (\color -> filter (== color) program) nextBestWaypoint
+
+main = do
+  assert (solve  "obbvb" == 16) (putStrLn "example1 ok")
+  assert (solve  "roygbv" == 11) (putStrLn "example2 ok")
+  assert (solve2  "roygbvroygbvroygbv" == 103) (putStrLn "example3 ok")
